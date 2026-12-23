@@ -1,0 +1,2 @@
+# Secure-Boot-Recovery-System-with-Tamper-Responsive-Memory-Protection-Firmware-integrity-
+Secure Boot &amp; Recovery System for STM32 Nucleo-L552ZE-Q using Zephyr, MCUboot, and TrustZone. Features ECDSA P-256 + SHA-256 image verification, power-loss-safe A/B updates with auto-revert, anti-rollback, golden &amp; serial recovery, IWDG boot-loop protection, and hardware tamper-responsive secret erasure.
