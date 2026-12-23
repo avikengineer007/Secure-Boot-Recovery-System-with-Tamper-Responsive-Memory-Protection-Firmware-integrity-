@@ -1,0 +1,69 @@
+/*
+ * Flash Map & Hardware Overlay for STM32 Nucleo-L552ZE-Q
+ * 512 KB Dual-Bank Flash (2 KB pages)
+ */
+
+/ {
+	aliases {
+		tamper-pin = &user_button;
+		led-ok = &green_led_1;
+		led-warn = &blue_led_1;
+		led-err = &red_led_1;
+	};
+
+	chosen {
+		zephyr,code-partition = &slot0_partition;
+		zephyr,console = &usart3;
+		zephyr,shell-uart = &usart3;
+	};
+};
+
+&flash0 {
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		/* 64 KB: MCUboot + ECDSA P-256 Public Key (Write-Protected) */
+		boot_partition: partition@0 {
+			label = "mcuboot";
+			reg = <0x00000000 0x00010000>;
+			read-only;
+		};
+
+		/* 8 KB: Non-volatile security counter & boot-loop state */
+		secure_cfg_partition: partition@10000 {
+			label = "secure_cfg";
+			reg = <0x00010000 0x00002000>;
+		};
+
+		/* 140 KB: Primary Application Slot (Bank 1) */
+		slot0_partition: partition@12000 {
+			label = "image-0";
+			reg = <0x00012000 0x00023000>;
+		};
+
+		/* 140 KB: Secondary OTA/Update Slot (Bank 2) */
+		slot1_partition: partition@35000 {
+			label = "image-1";
+			reg = <0x00035000 0x00023000>;
+		};
+
+		/* 140 KB: Signed Golden Recovery Image (Bank 2, Write-Protected) */
+		golden_partition: partition@58000 {
+			label = "golden";
+			reg = <0x00058000 0x00023000>;
+			read-only;
+		};
+
+		/* 20 KB: MCUboot Swap Scratch Area (Bank 2) */
+		scratch_partition: partition@7b000 {
+			label = "image-scratch";
+			reg = <0x0007b000 0x00005000>;
+		};
+	};
+};
+
+&iwdg {
+	status = "okay";
+};
